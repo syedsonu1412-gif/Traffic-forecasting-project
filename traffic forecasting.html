@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traffic Forecasting System</title>
+
+  <style>
+    /* Background and layout */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #74ABE2, #5563DE);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Main card */
+    .container {
+      background: #fff;
+      padding: 40px 50px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 380px;
+      transition: all 0.3s ease;
+    }
+
+    .container:hover {
+      transform: scale(1.02);
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    /* Input styles */
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #5563DE;
+    }
+
+    /* Button */
+    button {
+      background: #5563DE;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #3c4bb8;
+    }
+
+    /* Result area */
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #333;
+      font-size: 16px;
+      background: #f4f4f4;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    /* Traffic level color */
+    .low { color: green; }
+    .medium { color: orange; }
+    .high { color: red; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>🚦 Traffic Forecasting System</h2>
+    <p>Predict traffic volume using time and weather data</p>
+
+    <form id="trafficForm">
+      <input type="number" id="hour" placeholder="Enter Hour (0-23)" required>
+      <input type="number" id="day" placeholder="Enter Day (1=Mon, 7=Sun)" required>
+
+      <select id="weather" required>
+        <option value="">Select Weather</option>
+        <option value="sunny">Sunny</option>
+        <option value="cloudy">Cloudy</option>
+        <option value="rainy">Rainy</option>
+      </select>
+
+      <button type="submit">Predict Traffic</button>
+    </form>
+
+    <div id="result" class="result" style="display:none;"></div>
+  </div>
+
+  <script>
+    // Simulated prediction logic
+    document.getElementById('trafficForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const hour = parseInt(document.getElementById('hour').value);
+      const day = parseInt(document.getElementById('day').value);
+      const weather = document.getElementById('weather').value;
+
+      let traffic = 0;
+
+      // Simple simulation logic
+      if (weather === "rainy") traffic += 50;
+      if (weather === "cloudy") traffic += 20;
+      if (hour >= 7 && hour <= 9 || hour >= 17 && hour <= 19) traffic += 70; // peak hours
+      if (day >= 6) traffic -= 20; // weekend
+
+      // Decide congestion level
+      let level, colorClass;
+      if (traffic < 40) {
+        level = "Low Traffic 🚗";
+        colorClass = "low";
+      } else if (traffic < 80) {
+        level = "Medium Traffic 🚙";
+        colorClass = "medium";
+      } else {
+        level = "High Traffic 🚕";
+        colorClass = "high";
+      }
+
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = `Predicted Traffic: <span class="${colorClass}">${level}</span>`;
+      resultDiv.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
